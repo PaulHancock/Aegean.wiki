@@ -1,7 +1,8 @@
-Usage and short description can be obtained via `python aegean.py`, which is replicated at the bottom of this page:
-
 Suggested basic usage (with mostly default parameters):
+
 `python aegean.py RadioImage.fits --out=Catalog.cat`
+
+Usage and short description can be obtained via `python aegean.py`, which is replicated below.
 
 ```
 Usage: aegean.py [options] FileName.fits
