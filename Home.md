@@ -1,0 +1,13 @@
+Welcome to the Aegean wiki!
+
+Aegean is a source finding program designed to find and characterise compact continuum radio sources.
+
+Contents:
+
+Ideology and Terminology
+Installation and Requirements
+Simple usage
+Detailed usage
+Algorithm Descriptions
+Feedback and input
+
