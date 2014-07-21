@@ -4,10 +4,10 @@ Aegean is a source finding program designed to find and characterise compact con
 
 Contents:
 
-Ideology and Terminology
-Installation and Requirements
-Simple usage
-Detailed usage
-Algorithm Descriptions
-Feedback and input
+* Ideology and Terminology
+* Installation and Requirements
+* Simple usage
+* Detailed usage
+* Algorithm Descriptions
+* Feedback and input
 
