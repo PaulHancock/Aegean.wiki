@@ -6,7 +6,7 @@ Contents:
 
 * [[Ideology and Terminology|Ideology-and-Terminology]]
 * [[Installation and Requirements|Installation-and-Requirements]]
-* Simple usage
+* [[Simple usage|Simple-usage]]
 * Detailed usage
 * Algorithm Descriptions
 * Feedback and input
