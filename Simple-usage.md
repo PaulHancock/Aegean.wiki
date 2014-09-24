@@ -5,55 +5,61 @@ Suggested basic usage (with mostly default parameters):
 Usage and short description can be obtained via `python aegean.py`, which is replicated below.
 
 ```
+11663:INFO This is Aegean 1.8
 Usage: aegean.py [options] FileName.fits
 
 Options:
   -h, --help            show this help message and exit
+  --find                Source finding mode. [default: true, unless --save or
+                        --measure are selected]
   --cores=CORES         Number of CPU cores to use for processing [default:
                         all cores]
-  --debug               Enable debug log output
+  --debug               Enable debug mode. [default: false]
   --hdu=HDU_INDEX       HDU index (0-based) for cubes with multiple images in
-                        extensions
-  --outfile=OUTFILE     Destination of catalog output, default=stdout
-  --table=OUT_TABLE     Destination of catalog table output. Format(s) infered
-                        from extension(s):. xml/vot = VOTable, db/sqlite =
-                        Sqlite database, reg = ds9 regions file, ann = kvis
-                        annotation file. Default=None. multiple files can be
-                        written eg: --table=out.reg,out.vot,src.db
-  --rms=RMS             Assume a single image noise of rms, default is to
-                        calculate a rms over regions of 20x20 beams
-  --rmsin=RMSINFILE     A .fits file that represents the image rms, usually
-                        created from --save_background.
-  --bkgin=BKGINFILE     A .fits file that represents the background level,
-                        usually created from --save_background.
+                        extensions. [default: 0]
+  --out=OUTFILE         Destination of Aegean catalog output. [default:
+                        stdout]
+  --table=TABLES        Additional table outputs, format inferred from
+                        extension. [default: none]
+  --forcerms=RMS        Assume a single image noise of rms, and a background
+                        of zero. [defalt: false]
+  --noise=NOISEIMG      A .fits file that represents the image noise (rms),
+                        created from Aegean with --save or BANE. [default:
+                        none]
+  --background=BACKGROUNDIMG
+                        A .fits file that represents the background level,,
+                        created from Aegean with --save or BANE. [default:
+                        none]
   --maxsummits=MAX_SUMMITS
                         If more than *maxsummits* summits are detected in an
-                        island, no fitting is done, only estimation. Default
-                        is None = always fit
-  --csigma=CSIGMA       The clipping value applied to the curvature map, when
-                        deciding which peaks/summits are significant. Default
-                        is None = calculate from image
+                        island, no fitting is done, only estimation. [default:
+                        no limit]
+  --csigma=CSIGMA       [DEPRECATION IMMINENT] The clipping value applied to
+                        the curvature map, when deciding which peaks/summits
+                        are significant. [default: 1sigma]
   --seedclip=INNERCLIP  The clipping value (in sigmas) for seeding islands.
-                        Default=5
+                        [default: 5]
   --floodclip=OUTERCLIP
                         The clipping value (in sigmas) for growing islands.
-                        Default=4
+                        [default: 4]
   --beam=BEAM           The beam parameters to be used is "--beam major minor
-                        pa" all in degrees. Default is to read from FITS
-                        header.
-  --file_version        show the versions of each file
-  --save_background     save the background/rms/curvature maps to aegean-
-                        background.fits, aegean-rms.fits, aegean-
-                        curvature.fits and exit
-  --catalog=CATFILE     Catalog of locations at which fluxes will be measured.
-                        No source fitting is done. Many other options are
-                        ignored. Expect ra/dec to be in decimal degrees.
-                        Extensions determine format: .csv = assume comma
-                        separated values and read first two columns, .cat =
-                        read ra/dec from Aegean catalog file, other = assume
-                        space separated file and read first two columns
-  --island              list the integrated island flux as well as the fitted
-                        component fluxes for each island
-  --nopositive          don't return sources with positive fluxes
-  --nonegative          don't return sources with negative fluxes
+                        pa" all in degrees. [default: read from fits header].
+  --versions            Show the file versions of relevant modules. [default:
+                        false]
+  --island              Also calculate the island flux in addition to the
+                        individual components. [default: false]
+  --nopositive          Don't report sources with positive fluxes. [default:
+                        false]
+  --negative            Report sources with negative fluxes. [default: false]
+  --save                Enable the saving of the background and noise images.
+                        Sets --find to false. [default: false]
+  --outbase=OUTBASE     If --save is True, then this specifies the base name
+                        of the background and noise images. [default: inferred
+                        from input image]
+  --measure             Enable forced measurement mode. Requires an input
+                        source list via --input. Sets --find to false.
+                        [default: false]
+  --input=INPUT         If --measure is true, this gives the filename for a
+                        catalog of locations at which fluxes will be measured.
+                        [default: none]
 ```
