@@ -63,3 +63,13 @@ Options:
                         catalog of locations at which fluxes will be measured.
                         [default: none]
 ```
+
+Example usage:
+* Sourcefind an image and report results to stdout
+  * `python aegean.py image.fits`
+* Do a forced measurement of sources at positions given by catalog.txt (the first two columns of which are ra/dec in decimal degrees).
+  * `python aegean.py --measure --input catalog.txt image.fits`
+* Sourcefind and image and save results to a couple of tables
+  * `python aegean.py --table catalog.csv,catalog.html,catalog.db image.fits`
+* Sourcefind and image and report the components and islands that were found
+  * `python aegean.py --table catalog.db,catalog.tex --island image.fits`
