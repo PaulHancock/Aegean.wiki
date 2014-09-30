@@ -11,4 +11,5 @@ Contents:
   * [[Output Formats|Output-Formats]]
 * Algorithm Descriptions
 * Feedback and input
+* [[Changelog|Changelog]]
 
