@@ -8,6 +8,7 @@ Contents:
 * [[Installation and Requirements|Installation-and-Requirements]]
 * [[Simple usage|Simple-usage]]
 * Detailed usage
+  * [[Output Formats|Output-Formats]]
 * Algorithm Descriptions
 * Feedback and input
 
