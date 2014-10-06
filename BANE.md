@@ -20,3 +20,29 @@ There are three main techniques that BANE uses to reduce the compute time for a 
 Bane offers the user a set of parameters that can be used to tune the speed/accuracy to a users desire. The parameters are the grid spacing (in each of the x,y directions), and the size of the box (again in x,y directions) over which the background and noise is calculated. A grid spacing of 1x1 is equivalent to a traditional box-car smooth using the mean and IQR.
 
 Since we define the noise to be the variance about the mean, it is neccessary for BANE to make two passes over the data: the first pass calculates the background level, and the second pass calculates the deviation from this background level. This requirement doubles the run time of BANE, however for images where the background level is known to be slowly changing (on scales of the box size), a single pass is all that is required.
+
+
+## Usage
+
+The usage of BANE is described in the help text as follows:
+```
+>python BANE.py --help
+2484:INFO This is BANE 0.1
+Usage: BANE.py [options] FileName.fits
+
+Options:
+  -h, --help        show this help message and exit
+  --out=OUT_BASE    Basename for output images default = 'out'. eg
+                    out_rms.fits, out_bkg.fits
+  --grid=STEP_SIZE  The [x,y] size of the grid to use. Default = ~4* beam size
+                    square.
+  --box=BOX_SIZE    The [x,y] size of the box over which the rms/bkg is
+                    calculated. Default = 5*grid.
+  --cores=CORES     Number of cores to use. Default = all available.
+  --onepass         the opposite of twopass. default=False
+  --twopass         Calculate the bkg and rms in a two passes instead of one.
+                    (when the bkg changes rapidly)
+  --scipy           Use scipy generic filter instead of the running percentile
+                    filter. (for testing/timing)
+  --debug           debug mode, default=False
+```
