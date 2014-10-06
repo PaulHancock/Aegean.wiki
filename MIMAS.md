@@ -14,7 +14,18 @@ MIMAS was created with the following three goals in mind:
 
 ## Methodology
 
-MIMAS is a wrapper script that uses the regions module that is now part of AegeanTools. The regions module contains a suite of unit tests and a single class called Region. The Region class is built on top of the [[https://github.com/healpy/healpy|HealPy]]module, which is in turn a wrapper around the [[HEALPix|http://adsabs.harvard.edu/cgi-bin/nph-bib_query?bibcode=2005ApJ...622..759G&db_key=AST&high=41069202cf02947]] software. 
+MIMAS is a wrapper script that uses the regions module that is now part of AegeanTools. The regions module contains a suite of unit tests and a single class called Region. The Region class is built on top of the [[HealPy|https://github.com/healpy/healpy]]module, which is in turn a wrapper around the [[HEALPix|http://adsabs.harvard.edu/cgi-bin/nph-bib_query?bibcode=2005ApJ...622..759G&db_key=AST&high=41069202cf02947]] software. 
+
+
+## Usage
+
+MIMAS has three modes of operation:
+* create a new region from a combination of: stored regions, circles, or polygons.
+* convert a region.mim file into a .reg format that can be used as an overlay for [[DS9|http://ds9.si.edu/site/Home.html]].
+* use a region file and a .fits image to create a new fits image where pixels that are OUTSIDE the given region have been masked.
+
+The operation of MIMAS is explained by the following help text:
+<text here>
 
 ### Data model and operation 
 
