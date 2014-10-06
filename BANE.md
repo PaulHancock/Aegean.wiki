@@ -1,0 +1,22 @@
+# Motivation
+
+Aegean has an inbuilt background and noise calculation algorithm (the zones algorithm) which is very basic and is useful for images that have a slowly changing background and noise. For images with more complicated background and noise statistics it is advised that you use an external program to pre-compute these maps and then feed them into Aegean with the --background and --noise flags. Since I have not come across a program that can calculate these images in a speedy manner I have built one myself.
+
+## Aim 
+The quick-and-dirty method for calculating the background and noise of an image is to pass a sliding boxcar filter over the image and, for each pixel, calculate the mean and standard deviation of all pixels within a box centred on that pixel. The problem with this approach is two-fold: one - although it is easy to code it is very time consuming, and two - the standard deviation is biased in the presence of sources. 
+
+The aim of BANE is to provide an accurate measure of the background and noise properties of an image, and to do so in a relatively short amount of time.
+
+## Methodology
+
+There are three main techniques that BANE uses to reduce the compute time for a background and noise calculation, whilst retaining a high level of accuracy.
+
+* Since radio images have a high level of correlation between adjacent pixels, BANE does not calculate the mean and standard deviation for every pixel. It will calculate these quantities on a sparse grid of pixels and then interpolate to give the final background and noise images. For a grid spacing of 5x5 pixels this reduces the total computations by a factor of 25, with only a small amount of time required for interpolation.
+
+* To avoid contamination from source pixels BANE measures the inter-quartile range (IQR) of the pixel distribution and scales it to be equal to the standard deviation. The IQR is a much less biased estimator of the variance of a sample that includes both signal and noise.
+
+* Calculating the IQR and mean of a pixel distribution involves sorting the input pixels, and looking at the 25th, 50th, and 75th quartile. Since boxes drawn around a nearby pixels have many pixels in common, BANE retains a sorted list of these pixels in memory, and adds/subtracts values as necessary. This means that compute time is shifted from sorting large lists, to inserting and removing pixels from a list. Once pixels are added to, and subtracted from, this sorted list the IQR calculation is completed in constant time as we only need to look up the values of 3 entries in the list.
+
+Bane offers the user a set of parameters that can be used to tune the speed/accuracy to a users desire. The parameters are the grid spacing (in each of the x,y directions), and the size of the box (again in x,y directions) over which the background and noise is calculated. A grid spacing of 1x1 is equivalent to a traditional box-car smooth using the mean and IQR.
+
+Since we define the noise to be the variance about the mean, it is neccessary for BANE to make two passes over the data: the first pass calculates the background level, and the second pass calculates the deviation from this background level. This requirement doubles the run time of BANE, however for images where the background level is known to be slowly changing (on scales of the box size), a single pass is all that is required.
