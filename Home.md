@@ -12,6 +12,7 @@ Contents:
 * Detailed usage
   * [[Output Formats|Output-Formats]]
 * [[Background and Noise Estimation (BANE)|BANE]]
+* [[Multi-resolution Image Mask for Aegean Software (MIMAS)|MIMAS]]
 * Algorithm Descriptions
 * Feedback and input
 * [[Changelog|Changelog]]
