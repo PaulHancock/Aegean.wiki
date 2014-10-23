@@ -5,7 +5,7 @@ Suggested basic usage (with mostly default parameters):
 Usage and short description can be obtained via `python aegean.py`, which is replicated below.
 
 ```
-11663:INFO This is Aegean 1.8
+13244:INFO This is Aegean 1.8.1
 Usage: aegean.py [options] FileName.fits
 
 Options:
@@ -34,7 +34,7 @@ Options:
                         If more than *maxsummits* summits are detected in an
                         island, no fitting is done, only estimation. [default:
                         no limit]
-  --csigma=CSIGMA       [DEPRECATION IMMINENT] The clipping value applied to
+  --csigma=CSIGMA       [DEPRECATION IMINENT] The clipping value applied to
                         the curvature map, when deciding which peaks/summits
                         are significant. [default: 1sigma]
   --seedclip=INNERCLIP  The clipping value (in sigmas) for seeding islands.
@@ -51,6 +51,8 @@ Options:
   --nopositive          Don't report sources with positive fluxes. [default:
                         false]
   --negative            Report sources with negative fluxes. [default: false]
+  --region=REGION       Use this regions file to restrict source finding in
+                        this image.
   --save                Enable the saving of the background and noise images.
                         Sets --find to false. [default: false]
   --outbase=OUTBASE     If --save is True, then this specifies the base name
