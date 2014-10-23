@@ -1,6 +1,6 @@
 # Motivation
 
-Prior to 1.9, the Aegean source-finding program operated on the entire input image. To return a list of sources that were contained within a sub region other programs were required (For example stilts). Normally this is not a big concern as the filtering process is rather fast. Since radio telescopes have circular primary beam patterns, and fits images are forced to be rectangular, the images produced by imaging pipelines would contain the area of interest along with some amount of extra sky. If the pixels outside the area of interest are not flagged or masked by the imaging pipeline then extra tools are required. Not being able to find any nifty tools to do this job for me, I decided to create the Milti-resolution Image Mask for Aegean Software - MIMAS. There are three main features that I was looking for, each of which are solved by MIMAS.
+Prior to 1.8.1, the Aegean source-finding program operated on the entire input image. To return a list of sources that were contained within a sub region other programs were required (For example stilts). Normally this is not a big concern as the filtering process is rather fast. Since radio telescopes have circular primary beam patterns, and fits images are forced to be rectangular, the images produced by imaging pipelines would contain the area of interest along with some amount of extra sky. If the pixels outside the area of interest are not flagged or masked by the imaging pipeline then extra tools are required. Not being able to find any nifty tools to do this job for me, I decided to create the Milti-resolution Image Mask for Aegean Software - MIMAS. There are three main features that I was looking for, each of which are solved by MIMAS.
 
 ## Aims
 
@@ -19,13 +19,57 @@ MIMAS is a wrapper script that uses the regions module that is now part of Aegea
 
 ## Usage
 
-MIMAS has three modes of operation:
+MIMAS has four modes of operation:
 * create a new region from a combination of: stored regions, circles, or polygons.
+* create a new region from a [[DS9|http://ds9.si.edu/site/Home.html]] .reg file
 * convert a region.mim file into a .reg format that can be used as an overlay for [[DS9|http://ds9.si.edu/site/Home.html]].
 * use a region file and a .fits image to create a new fits image where pixels that are OUTSIDE the given region have been masked.
 
 The operation of MIMAS is explained by the following help text:
-<text here>
+```
+usage: MIMAS.py [-h] [-o OUTFILE] [-depth N] [+r [filename [filename ...]]]
+                [-r [filename [filename ...]]] [+c ra dec radius]
+                [-c ra dec radius] [+p [ra [dec ...]]] [-p [ra [dec ...]]]
+                [--mim2reg region.mim region.reg]
+                [--reg2mim region.reg region.mim]
+                [--mask region.mim file.fits masked.fits] [--debug]
+                [--version]
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+Creating/modifying regions:
+  Must specify -o, plus or more [+-][cr]
+
+  -o OUTFILE            output filename
+  -depth N              maximum nside=2**N to be used to represent this
+                        region. [Default=8]
+  +r [filename [filename ...]]
+                        add a region specified by the given file (.mim format)
+  -r [filename [filename ...]]
+                        exclude a region specified by the given file ( .mim
+                        format)
+  +c ra dec radius      add a circle to this region (decimal degrees)
+  -c ra dec radius      exclude the given circles from a region
+  +p [ra [dec ...]]     add a polygon to this region ( decimal degrees)
+  -p [ra [dec ...]]     remove a polygon from this region ( decimal degrees)
+
+Using already created regions:
+  --mim2reg region.mim region.reg
+                        convert region.mim into region.reg
+  --reg2mim region.reg region.mim
+                        Converta a .reg file into a .mim file
+  --mask region.mim file.fits masked.fits
+                        use region.mim to mask file.fits and write masekd.fits
+
+Extra options:
+  --debug               debug mode [default=False]
+  --version             show program's version number and exit
+
+Regions are added/subtracted in the following order, +r -r +c -c +p -p. This
+means that you might have to take multiple passes to construct overly
+complicated regions.
+```
 
 ### Data model and operation 
 
