@@ -79,6 +79,6 @@ At the most basic level, The Regions class takes a description of a sky area, ei
 
 The MIMAS program is able to take a description of a region and save it to a file for use by many programs. Since he underlying data model is a dictionary of sets, the fastest and easiest file format to use is that given by the cPickle module (a binary file). These files are small, fast to read and write, and accurately reproduce the region object that was stored. The MIMAS program writes files with an extension of .mim.
 
-## Interaction with [[Aegean|Aegean]]
+## Interaction with Aegean
 
 Region files with .mim extension that are created by MIMAS can be used to restrict Aegean to the given region of an image. Use the `--region region.mim` option when running Aegean to enable this.
