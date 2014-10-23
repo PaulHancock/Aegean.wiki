@@ -7,7 +7,7 @@ Aegean requires the following modules:
 * scipy (developed on 0.12.1 but probably works on much earlier versions)
 * healpy (1.8.1 for interaction with MIAMS)
 
-Bane requires:
+BANE requires:
 * [[astropy |http://www.astropy.org/]] (0.3+)
 * pprocess (included)
 * numpy (1.7+)
