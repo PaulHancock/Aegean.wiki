@@ -34,7 +34,7 @@ Conversion of pixel based parameters to sky based parameters:
 * a is calculated as the great circle distance between the location (ra,dec) and a point that is a distance 'a' away in the direction 'pa' after conversion to world coordinates
   * err_a is calculated as above but with the distance being a+err_a
 * b,err_b,pa,err_pa are calculated in a similar way to a and err_a
-* int_flux is calculated as peak_flux*a*b/(bmaj*bmin) where bmaj/bmin are the beam major/minor axes
+* int_flux is calculated as (peak_flux x a x b)/(bmaj x bmin) where bmaj/bmin are the beam major/minor axes
   * err_int_flux is the quadrature sum of err_a,err_b,err_peak_flux. If one or more of these err_ parameters are -1 then they are replaced with zero.
   * err_int_flux will be zero if all of err_a, err_b, and err_peak_flux are -1. err_int_flux will never be less than zero.
 
