@@ -13,7 +13,9 @@ Contents:
   * [[Output Formats|Output-Formats]]
 * [[Background and Noise Estimation (BANE)|BANE]]
 * [[Multi-resolution Image Mask for Aegean Software (MIMAS)|MIMAS]]
-* Algorithm Descriptions
+* Component Descriptions
+  * Algorithms
+  * [[Error Analysis |AegeanErrors]]
 * Feedback and input
 * [[Changelog|Changelog]]
 
