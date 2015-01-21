@@ -17,7 +17,7 @@ Components:
 
 ### Error calculation for island components:
 
-Each component of an island is fit with six parameters (ra,dec,peak_flux,a,b,pa). The fitting is done in pixel coordinates, with constraints imposed to stop components from merging or wandering, and to prevent some very wrong answers. When Aegean is unable to determine an error range for a given parameter the value of -1 is used.
+Each component of an island is fit with six parameters (ra,dec,peak_flux,a,b,pa). The fitting is done in pixel coordinates, with constraints imposed to stop components from merging or wandering, and to prevent some very wrong answers. The fitting routine (mpfit) returns a list of error parameters that are intended to be 1 sigma errors, though this assumes that the errors are uncorrelated (which they are not). When Aegean is unable to determine an error range for a given parameter the value of -1 is used.
 
 Reasons for not being able to determine an uncertainty:
 * When the fitting procedure returns a parameter value that is equal to one of the upper/lower constraints.
