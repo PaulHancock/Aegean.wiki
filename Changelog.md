@@ -20,4 +20,41 @@
 * Aegean
  * `fits_image` has been modified to automatically detect files that have been created with `--compress` and will expand/interpolate them before loading.
 
+### v1.9rc1-84-g63325f4 [Feb 2 2015]
+
+* Aegean
+ * fixed a bug that was stopping negative sources from being found
+ * fixed a bug that caused a crash when a fit failed
+
+### v1.9rc1-80-gf3cc16f [Jan 21 2015]
+
+* Aegean
+ * Errors on all parameters have now been more correctly calculated. In most cases the errors will decrease. Error calculation is now inline with what the extensive doc string of `mpfit.py` suggests.
+ * added new command line option `--autoload`
+   * `--autoload` will look for background (_bkg.fits), noise (_rms.fits), and region (.mim) files that have the same base name as the input image. If found these files will be loaded, if not, Aegean proceeds as if you had not specified them.
+    * `--autoload` is handy, but can be dangerous as it will not complain about missing files
+
+### v1.9rc1-78-gc4461b1 [Jan 19 2015]
+
+* Aegean
+  * The shape of the synthesised beam, in pixels, is now correctly calculated and no longer has a spurious scaling with declination (elevation).
+  * As a result of the above, the ratio `int_flux/peak_flux` no longer has a declination dependent offset from 1.
+  * The ratio of `int_flux/peak_flux` has an average which is about 1.05 for MWA images. This ratio is expected to be 1.00, but the cause of the bias has not yet been identified.
+
+### v1.9rc1-70-gbcd531d [Jan 16 2015]
+
+* Aegean
+ * Sources near the edge of the image (the edge of the valid WCS area of the image) are no longer cuasing crazy problems.
+
+### v1.9rc1-68-g1ad3d25 [Jan 14 2015]
+
+* Aegean
+ * `find_sources_in_image` now accepts mask=region as either a filename or an instance of `AegeanTools.regions.Region`
+
+### v1.9rc1-66-g2fdde1a [Jan 13 2015]
+
+* Aegean
+ * VOTables, databases, and .reg files now contain metadata
+  * Currently this is just the Aegean version
+
 ### Earlier versions (prior to GitHub) are [[here|SVN-changelog]]
