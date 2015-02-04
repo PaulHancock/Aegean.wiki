@@ -17,5 +17,5 @@ Contents:
   * Algorithms
   * [[Error Analysis |AegeanErrors]]
 * Feedback and input
-* [[Changelog|Changelog]]
+* [[Changelog|Changelog-(dev)]]
 
