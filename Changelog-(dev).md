@@ -1,3 +1,12 @@
+### v1.9rc1-110-g3627a8a [Feb 6 2015]
+
+* Aegean
+  * The beam area used to calculate integrated fluxes can now be scaled by `cos(dec-lat)` where `lat` is the latitude of the observing telescope.
+  * This is only required for some projections (like ZEA) but not others (like SIN), so be smart when using this option
+  * use `--lat <float>` to set the latitude of the telescope
+  * use `--telescope <name>` to let Aegean lookup the latitude from a list of known telescopes
+    * Aegean currently knows about MWA|ATCA|VLA|LOFAR
+
 ### v1.9rc1-104-gbfe836c [Feb 4 2015]
 
 * SR6 - NEW!
