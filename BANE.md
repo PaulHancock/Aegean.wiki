@@ -40,7 +40,7 @@ If we assume that the noise in the image is gaussian distributed then the IQR an
 The usage of BANE is described in the help text as follows:
 ```
 >python BANE.py --help
-2484:INFO This is BANE 0.1
+27238:INFO This is BANE v1.0
 Usage: BANE.py [options] FileName.fits
 
 Options:
@@ -55,7 +55,9 @@ Options:
   --onepass         the opposite of twopass. default=False
   --twopass         Calculate the bkg and rms in a two passes instead of one.
                     (when the bkg changes rapidly)
+  --nomask          Don't mask the output array [default = mask]
   --scipy           Use scipy generic filter instead of the running percentile
                     filter. (for testing/timing)
   --debug           debug mode, default=False
+  --compress        Produce a compressed output file.
 ```
