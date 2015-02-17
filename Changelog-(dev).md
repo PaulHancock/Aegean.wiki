@@ -1,3 +1,13 @@
+### v1.9rc1-114-g337ef50 [Feb 17 2015]
+* Aegean
+  * sources that are not fit now have better major/minor properties so that int_flux/peak_flux is again 1:1
+  * forced measurements don't use elevation scaling but a warning will be given if it is requested
+  * island fluxes now include elevation scaling when `--telescope` or `--lat` are supplied
+* BANE
+  * Fixed a bug that would sometimes insert a dodgy pixel into background or rms images (ie rms<0), into the cantral regions of an image.
+    * I estimate that the number of such dodgy pixels is always less than the number of cores that you use to process the data.
+
+
 ### v1.9rc1-110-g3627a8a [Feb 6 2015]
 
 * Aegean
