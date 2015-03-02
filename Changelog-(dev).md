@@ -1,3 +1,11 @@
+###  v1.9rc1-122-g6ecfc4a [Mar 2 2015]
+* Aegean
+  * Errors that are reported are now calculations based on Condon'97
+    * These errors assume that the model is a good description of the data
+  * Two additional parameters are reported in the output tables, which describe the goodness of fit
+    * `residual_mean` is the mean value of (model-data)/noise, and `residual_std` is the standard deviation of this same quantity.
+    * These measures may be adjusted to be more useful in the future. Feedback is welcome.
+
 ### v1.9rc1-114-g337ef50 [Feb 17 2015]
 * Aegean
   * sources that are not fit now have better major/minor properties so that int_flux/peak_flux is again 1:1
