@@ -5,6 +5,10 @@
   * Two additional parameters are reported in the output tables, which describe the goodness of fit
     * `residual_mean` is the mean value of (model-data)/noise, and `residual_std` is the standard deviation of this same quantity.
     * These measures may be adjusted to be more useful in the future. Feedback is welcome.
+* BANE
+  * If `--out` is not specified the output file names will now be based on the input filename. This is instead of the default out_{bkg,rms}.fits names that were previously used
+  * Added option `--noclobber` which will halt BANE if the intended output files already exist. The intention is to avoid having to reprocess files that already exist. Without this option BANE will just overwrite the old files.
+
 
 ### v1.9rc1-114-g337ef50 [Feb 17 2015]
 * Aegean
