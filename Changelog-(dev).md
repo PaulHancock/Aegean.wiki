@@ -1,4 +1,4 @@
-###  v1.9rc1-122-g6ecfc4a [Mar 2 2015]
+###  v1.9rc1-132-g8c0e7af [Mar 2 2015]
 * Aegean
   * Errors that are reported are now calculations based on Condon'97
     * These errors assume that the model is a good description of the data
