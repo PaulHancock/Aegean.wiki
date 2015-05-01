@@ -39,3 +39,5 @@ Conversion of pixel based parameters to sky based parameters:
   * err_int_flux will be zero if all of err_a, err_b, and err_peak_flux are -1. err_int_flux will never be less than zero.
 
 All of the above errors are inflated by an amount equal to the square root of the number of pixels in the island used for the fit, (or 1/N pixels if there are N components in the island).
+
+See issue #15, for some problems with this error calculation.
