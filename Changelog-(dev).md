@@ -1,3 +1,11 @@
+###  v1.9rc1-156-g1b33813 [Mar 13 2015]
+
+* Aegean
+  * The reported errors now take into account the correlated nature of the data
+    * This is based on the description given in the last section of Condon'97
+* MIMAS
+  * Fixed a bug with the +/- p command line options (H/T Bradley)
+
 ###  v1.9rc1-132-g8c0e7af [Mar 2 2015]
 * Aegean
   * Errors that are reported are now calculations based on Condon'97
