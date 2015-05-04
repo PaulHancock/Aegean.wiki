@@ -5,7 +5,7 @@ Suggested basic usage (with mostly default parameters):
 Usage and short description can be obtained via `python aegean.py`, which is replicated below.
 
 ```
-13244:INFO This is Aegean 1.8.1
+8536:INFO This is Aegean v1.9rc1-135-ge8bf2dd-(2015-03-03)
 Usage: aegean.py [options] FileName.fits
 
 Options:
@@ -22,19 +22,22 @@ Options:
   --table=TABLES        Additional table outputs, format inferred from
                         extension. [default: none]
   --forcerms=RMS        Assume a single image noise of rms, and a background
-                        of zero. [defalt: false]
+                        of zero. [default: false]
   --noise=NOISEIMG      A .fits file that represents the image noise (rms),
                         created from Aegean with --save or BANE. [default:
                         none]
   --background=BACKGROUNDIMG
-                        A .fits file that represents the background level,,
+                        A .fits file that represents the background level,
                         created from Aegean with --save or BANE. [default:
                         none]
+  --autoload            Automatically look for background, noise, and region
+                        files using the input filename as a hint. [default:
+                        False]
   --maxsummits=MAX_SUMMITS
                         If more than *maxsummits* summits are detected in an
                         island, no fitting is done, only estimation. [default:
                         no limit]
-  --csigma=CSIGMA       [DEPRECATION IMINENT] The clipping value applied to
+  --csigma=CSIGMA       [DEPRECATION IMMINENT] The cliping value applied to
                         the curvature map, when deciding which peaks/summits
                         are significant. [default: 1sigma]
   --seedclip=INNERCLIP  The clipping value (in sigmas) for seeding islands.
@@ -44,6 +47,10 @@ Options:
                         [default: 4]
   --beam=BEAM           The beam parameters to be used is "--beam major minor
                         pa" all in degrees. [default: read from fits header].
+  --telescope=TELESCOPE
+                        The name of the telescope used to collect data.
+                        [MWA|VLA|ATCA|LOFAR]
+  --lat=LAT             The latitude of the tlescope used to collect data.
   --versions            Show the file versions of relevant modules. [default:
                         false]
   --island              Also calculate the island flux in addition to the
@@ -64,6 +71,7 @@ Options:
   --input=INPUT         If --measure is true, this gives the filename for a
                         catalog of locations at which fluxes will be measured.
                         [default: none]
+
 ```
 
 Example usage:
