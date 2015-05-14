@@ -1,11 +1,11 @@
 Suggested basic usage (with mostly default parameters):
 
-`python aegean.py RadioImage.fits --out=Catalog.cat`
+`python aegean.py RadioImage.fits --out=Catalog.vot`
 
 Usage and short description can be obtained via `python aegean.py`, which is replicated below.
 
 ```
-8536:INFO This is Aegean v1.9rc1-135-ge8bf2dd-(2015-03-03)
+aegean:INFO This is Aegean v1.9.5-0-gd86d0e9-(2015-05-14)
 Usage: aegean.py [options] FileName.fits
 
 Options:
@@ -21,6 +21,8 @@ Options:
                         stdout]
   --table=TABLES        Additional table outputs, format inferred from
                         extension. [default: none]
+  --tformats            Show a list of table formats supported in this
+                        install, and their extensions
   --forcerms=RMS        Assume a single image noise of rms, and a background
                         of zero. [default: false]
   --noise=NOISEIMG      A .fits file that represents the image noise (rms),
@@ -37,9 +39,6 @@ Options:
                         If more than *maxsummits* summits are detected in an
                         island, no fitting is done, only estimation. [default:
                         no limit]
-  --csigma=CSIGMA       [DEPRECATION IMMINENT] The cliping value applied to
-                        the curvature map, when deciding which peaks/summits
-                        are significant. [default: 1sigma]
   --seedclip=INNERCLIP  The clipping value (in sigmas) for seeding islands.
                         [default: 5]
   --floodclip=OUTERCLIP
@@ -68,17 +67,25 @@ Options:
   --measure             Enable forced measurement mode. Requires an input
                         source list via --input. Sets --find to false.
                         [default: false]
+  --priorized=PRIORIZED
+                        IN TESTING: Enable priorized fitting, with stage = n
+                        [default=1]
+  --ratio=RATIO         IN TESTING: the ratio of synthesized beam sizes (image
+                        psf / input catalog psf). For use with priorized.
+  --noregroup           IN TESTING: Do not regroup islands before priorized
+                        fitting.
   --input=INPUT         If --measure is true, this gives the filename for a
                         catalog of locations at which fluxes will be measured.
                         [default: none]
-
 ```
 
 Example usage:
-* Sourcefind an image and report results to stdout
+* Blind source finding on an image and report results to stdout
   * `python aegean.py image.fits`
 * Do a forced measurement of sources at positions given by catalog.txt (the first two columns of which are ra/dec in decimal degrees).
   * `python aegean.py --measure --input catalog.txt image.fits`
+* Do source finding using a catalog input as the initial parameters for the sources
+  * `python aegean.py --priorized 1 --input catalog.vot image.fits`
 * Sourcefind and image and save results to a couple of tables
   * `python aegean.py --table catalog.csv,catalog.html,catalog.db image.fits`
 * Sourcefind and image and report the components and islands that were found
