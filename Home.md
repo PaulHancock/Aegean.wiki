@@ -11,6 +11,8 @@ Contents:
 * [[Simple usage|Simple-usage]]
 * Detailed usage
   * [[Output Formats|Output-Formats]]
+  * [[Priorized Fitting|Priorized-Fitting]]
+  * [[Forced Measurements|Forced-Measurements]]
 * [[Background and Noise Estimation (BANE)|BANE]]
 * [[Multi-resolution Image Mask for Aegean Software (MIMAS)|MIMAS]]
 * Component Descriptions
