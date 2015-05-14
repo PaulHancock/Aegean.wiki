@@ -1,3 +1,18 @@
+### v1.9.5-0-gd86d0e9 [May 14 2015]
+* Aegean
+ * Least Squares fitting is now done via module [[lmfit|http://lmfit.github.io/lmfit-py/]] which wraps ``scipy.optimize`` functions, which in turn rely on ``MINPACK`` code written in c/fortran. ``lmfit`` can be installed with ``pip`` and is faster than ``mpfit``.
+ * New option ``--priorized`` has been implemented. This should be used in place of ``--measure``. See [[Priorized Fitting|Priorized Fitting]] for details on how this option works.
+ * Catalogs of sources now include a ``uuid`` column that will make exact matching easier for ``--priorized`` fitting.
+ * Added new output formats:
+   * Fits binary tables with extension ``.fits``.
+    * HDF5 tables with extension ``.hdf5`` (requires module ``h5py``)
+ * New options ``--tformats`` prints a list of file formats that are avilable for writing. [H/T David Kaplan for this suggestion and the new formats].
+ * Updated kvis component annotations file to include an (isle,source) label as is done in the ds9 region files. [Thanks to Shane O'Sullivan for the suggestion and formatting]
+* AegeanTools
+  * A lot of code has been moved out of ``aegean.py`` and into modules within the ``AegeanTools`` directory. If you are used to importing Aegean to have access to some functionality, you should now be able to import the same functionality from a smaller module within ``AegeanTools``.
+  * I have put effort into keeping these modules as independent as possible so that they should be able to be easy to re-use.
+
+
 ###  v1.9rc1-156-g1b33813 [Mar 13 2015]
 
 * Aegean
