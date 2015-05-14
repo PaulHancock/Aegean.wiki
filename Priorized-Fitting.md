@@ -1,1 +1,18 @@
 This functionality is designed to take an input catalog of sources (previously created by Aegean), and use the source positions and morphologies to measure the flux of these sources within an image.
+
+
+When ``--priorized x`` is invoked the following will happen:
+* input catalog is read from the file specified by ``--input``. This file needs to contain all the properties of a source, including island numbers and uuids. The easiest way to make these files is to just take the output from Aegean and modify it as needed.
+* The sources within the catalog are regrouped. The regrouping will recreate islands of sources based on their positions and morphologies. Sources will be grouped together if they overlap at the FHWM. Note that this is different from the default island grouping that Aegean does, which is based on pixels within an island. If ``--noregroup`` is set then the island grouping will be based on the (isle,source) id's in the input catalog.
+* Fitting will be done on a per island basis, with multiple sources being fit at the same time. The user is able to controll which parameters are allowed to vary at this stage by supplying a number x to ``--priorized x``.
+* Output will be written to files as specified by ``--table``.
+
+The parameters that are free/fixed in the fitting process depends on the 'level' of priorized fitting that is requested. Level:
+
+1. Only the flux is allowed to vary. Use this option where you would have otherwise used ``--measure``.
+2. Flux and positions are allowed to vary, shape is fixed.
+3. Everything is allowed to vary.
+
+An additional option ``--ratio`` can be specified. This ratio represents the ratio of the sizes of the 
+
+
