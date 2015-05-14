@@ -30,3 +30,13 @@ There are currently four types of ascii tables that can be used:
 Use `--table out.html,out.tex` etc.. for the type of table you are interested in. All tables have column headers that are the same as the variable names. These should be easily discernible. The units are Jy for fluxes, arcseconds for major/minor axes, and degrees for position angles.
 
 As with other table formats the file names will be modified to out_comp.html, out_simp.csv, etc... to denote the different types of sources that are contained within.
+
+### FITS binary tables
+use extension `fits` or `FITS` (but not `fit` or `FIT`) to write output tables.
+Functionality supported by AstroPy.
+These are binary tables and only the header is human redable.
+
+### HDF5 tables
+use extension `hdf5` for this table format.
+requires module `h5py` to be available for this option to work.
+I have never used these files myself so I can't comment on them.
