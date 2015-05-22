@@ -5,6 +5,7 @@ When ``--priorized x`` is invoked the following will happen:
 * input catalog is read from the file specified by ``--input``. This file needs to contain all the properties of a source, including island numbers and uuids. The easiest way to make these files is to just take the output from Aegean and modify it as needed.
 * The sources within the catalog are regrouped. The regrouping will recreate islands of sources based on their positions and morphologies. Sources will be grouped together if they overlap at the FHWM. Note that this is different from the default island grouping that Aegean does, which is based on pixels within an island. If ``--noregroup`` is set then the island grouping will be based on the (isle,source) id's in the input catalog.
 * Fitting will be done on a per island basis, with multiple sources being fit at the same time. The user is able to controll which parameters are allowed to vary at this stage by supplying a number x to ``--priorized x``.
+* Fitting will be done on all pixels that are greater than the `--floodclip` limit. If an island has no pixels above this limit then no output source will be generated. Note the special case of `--floodclip -1` which will simply use all pixels within some rectangular region around each input source.
 * Output will be written to files as specified by ``--table``.
 
 The parameters that are free/fixed in the fitting process depends on the 'level' of priorized fitting that is requested. Level:
