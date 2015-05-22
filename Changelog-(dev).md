@@ -1,3 +1,14 @@
+### v1.9.5-56-g662ea65 [May 20 2015]
+* Aegean
+  * Fitting now uses an inverse covariance matrix to account for the correlated nature of radio images.
+  * Fitting errors have been updated to reflect the above change. They are similar to Condon'97 errors, but they should not be expected to be the same.
+  * Fitting now uses an analytical Jacobian function which gives an increase in the fitting speed.
+  * `--priorized` fitting is now done in parallel using `--cores` in the same way that regular fitting is done.
+* MIMAS
+  * New option `--mim2fits` will now output a correctly formatted Milti-Order Coverage map (MOC) according to [[IVOA recommendation|http://ivoa.net/documents/MOC/]]. These footprint files can be visualised by Aladin. Reading of these fits files has not **yet** been implemented in any of the Aegean tools.
+* BANE
+  * The peak memory usage has been reduced. Each process that is spawned by BANE will now only read about 1/nth of the total image. The process overhead is about 20Mb on my own machine, but your results may vary.
+
 ### v1.9.5-0-gd86d0e9 [May 14 2015]
 * Aegean
  * Least Squares fitting is now done via module [[lmfit|http://lmfit.github.io/lmfit-py/]] which wraps ``scipy.optimize`` functions, which in turn rely on ``MINPACK`` code written in c/fortran. ``lmfit`` can be installed with ``pip`` and is faster than ``mpfit``.
