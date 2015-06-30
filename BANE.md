@@ -40,13 +40,13 @@ If we assume that the noise in the image is gaussian distributed then the IQR an
 The usage of BANE is described in the help text as follows:
 ```
 >python BANE.py --help
-27238:INFO This is BANE v1.0
+51345:INFO This is BANE v1.2-(2015-06-24)
 Usage: BANE.py [options] FileName.fits
 
 Options:
   -h, --help        show this help message and exit
-  --out=OUT_BASE    Basename for output images default = 'out'. eg
-                    out_rms.fits, out_bkg.fits
+  --out=OUT_BASE    Basename for output images default:
+                    FileName_{bkg,rms}.fits
   --grid=STEP_SIZE  The [x,y] size of the grid to use. Default = ~4* beam size
                     square.
   --box=BOX_SIZE    The [x,y] size of the box over which the rms/bkg is
@@ -56,8 +56,16 @@ Options:
   --twopass         Calculate the bkg and rms in a two passes instead of one.
                     (when the bkg changes rapidly)
   --nomask          Don't mask the output array [default = mask]
+  --noclobber       Don't run if output files already exist. Default is to
+                    run+overwrite.
   --scipy           Use scipy generic filter instead of the running percentile
                     filter. (for testing/timing)
   --debug           debug mode, default=False
   --compress        Produce a compressed output file.
 ```
+
+# Description of options
+* `--onepass`: By default BANE calculates the background first, then derives the rms from the background subtracted data. Using `--onepass` will derive the background and rms at the same time. This saves 1/2 your compute time, but if the background is changing quickly then the rms calculation will be overestimated.
+* `--twopass`: The opposite of the above. This is the default mode operation.
+* `--compress`: This option causes the output files to be very small. This compression is done by writing a fits image without any interpolation. Files that are produced in this way have extra keys in their fits header, which are recognised by Aegean. When compressed files are loaded by aegean they are interpolated (expanded) to their normal sizes.
+* `--nomask`: By default BANE will mask the output image to have the same masked pixels as the input image. This means that nan/blank pixels in the input image will be nan in the output image. This doesn't happen if `--compress` is selected.
