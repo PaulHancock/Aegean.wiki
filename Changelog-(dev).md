@@ -1,3 +1,24 @@
+### v1.9.6-103-gb9b0e73 [Oct 02 2015]
+* Aegean
+  * Fixed a bug where the beam size was incorrectly calculated
+  * New option `--psf` allows the user to supply a fits file that describes the PSF as a function of sky position
+    * The psf file needs to have 5 dimensions: RA, DEC, BMAJ, BMIN, BPA
+    * The projection used in the psf file can be different from the input image file.
+  * `--autoload` updated to look for a file called `<imname>_psf.fits` and use that as the input to `--psf`
+
+  * `--priorized` fitting has been updated
+    * `--catpsf=CATPSF` allows the user to supply an image which describes the psf of the input catalog. This will allow Aegean to deconvolve the sources in the input catalog, and (re) convolve the sources with the image psf to get the correct source sizes.
+    * Sources that have no known psf are excluded from the fitting.
+    * When position/shape is not fit, the errors are copied from the input catalog. Note that these are copied, and not modified, even though some scaling may be appropriate.
+    * Regrouping of islands is now a lot faster than before. It is also more consistent.
+    * Priorized fitting uses the same fitting techniques as Aegeans blind source finding. This includes the use of an inverse covariance matrix.
+
+* BANE
+  * Grid/Box size is now 16/96 when beam size is unknown.
+  * Images with greater than 2 axes no longer cause BANE to crash
+  * Interpolation is now done within sub-processes so this step is faster than before.
+  * Priorized fitting uses the same fitting techniques as Aegeans blind source finding. This includes the use of an inverse covariance matrix.
+
 ### v1.9.5-56-g662ea65 [May 20 2015]
 * Aegean
   * Fitting now uses an inverse covariance matrix to account for the correlated nature of radio images.
