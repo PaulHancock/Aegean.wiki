@@ -1,5 +1,55 @@
 Aegean supports a number of output formats. There is the Aegean default, which is a set of columns separated by spaces, with header lines starting with #. The format is described within the output file itself.
 
+### Table description
+Columns included in output tables have the following columns:
+* island - numerical indication of the island from which the source was fitted
+* source - source number within that island
+* background - background flux density in Jy/beam
+* local_rms - local rms in Jy/beam
+* ra_str - RA J2000 sexigecimal format
+* dec_str - dec J2000 sexigecimal format
+* ra - RA in degrees
+* err_ra - source-finding fitting error on RA in degrees
+* dec - dec in degrees
+* err_dec - source-finding fitting error on dec in degrees
+* peak_flux - peak flux density in Jy/beam
+* err_peak_flux - source-finding fitting error on peak flux density in Jy/beam
+* int_flux - integrated flux density in Jy. This is calcualted from a/b/peak_flux and the synthesized beam size. It is not fit directly.
+* err_int_flux - source-finding fitting error on integrated flux density in Jy
+* a - fitted major axis in degrees
+* err_a - error on fitted major axis in degrees
+* b - fitted minor axis in degrees
+* err_b- error on fitted minor axis in degrees
+* pa - fitted position angle in degrees
+* err_pa - error on fitted position angle in degrees
+* flags - fitting flags (should be all 0 for a good fit)
+* residual_mean - mean of the residual flux remaining in the island after fitted Gaussian is subtracted
+* residual_std - standard deviation of the residual flux remaining in the island after fitted Gaussian is subtracted
+* uuid - a universally unique identifier for this component.
+
+An island source will have the following colums:
+* island - numerical indication of the island
+* components - the number of components within this island
+* background - background flux density in Jy/beam
+* local_rms - local rms in Jy/beam
+* ra_str - RA J2000 sexigecimal format
+* dec_str - dec J2000 sexigecimal format
+* ra - RA in degrees, of the brightest pixel in the island
+* dec - dec in degrees, of the brightest pixel in the island
+* peak_flux - peak flux density in Jy/beam, of the brightest pixel in the island
+* int_flux - integrated flux density in Jy. Computed by summing pixels in the island, and dividing by the synthesized beam size.
+* err_int_flux - Error in the above. Currently Null/None since I don't know how to calculate it.
+* eta - a correction factor for int_flux that is meant to account for the flux that was not included because it was below the clipping limit. For a point source the true flux should be int_flux/eta. For extended sources this isn't always the case so use with caution.
+* x_width - the extent of the island in the first pixel dimension, in pixels
+* y_width - the extent of the island in the second pixel dimension, in pixels
+* max_angular_size - the largest distance between to points on the boundary of the island, in degrees.
+* pa - the position angle of the max_angular_size line
+* pixels - the number of pixels within the island
+* area - the area of the island in deg^2
+* flags - fitting flags (should be all 0 for a good fit)
+* uuid - a universally unique identifier for this component.
+
+### Table Types
 The most useful output is to use tables. Table output is supported by sqlite and astropy and there are three main types: database, votable, and ascii table.
 
 ### Database:
