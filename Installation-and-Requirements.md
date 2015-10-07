@@ -4,7 +4,7 @@ Aegean requires the following modules:
 * sqlite3
 * numpy (1.7+)
 * scipy (developed on 0.12.1 but probably works on much earlier versions)
-* lmfit (install via pip)
+* lmfit (0.81+ install via pip)
 * scikit-learn (only for priorized fitting, install via pip as ``sklearn``)
 
 BANE requires:
