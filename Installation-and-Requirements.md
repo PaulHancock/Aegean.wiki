@@ -12,7 +12,6 @@ BANE requires:
 * pprocess (included)
 * numpy (1.7+)
 * scipy (0.12.1)
-* blist (1.3.6)
 
 MIMAS requires:
 * [[astropy |http://www.astropy.org/]] (0.3+)
