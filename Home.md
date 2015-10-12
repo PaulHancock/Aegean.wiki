@@ -6,6 +6,7 @@ This repository also includes a background and noise estimation tool called BANE
 
 Contents:
 
+* [[Introduction and quick start guide|Quick-Start-Guide]]
 * [[Ideology and Terminology|Ideology-and-Terminology]]
 * [[Installation and Requirements|Installation-and-Requirements]]
 * [[Simple usage|Simple-usage]]
