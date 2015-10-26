@@ -17,3 +17,8 @@ The parameters that are free/fixed in the fitting process depends on the 'level'
 An additional option ``--ratio`` can be specified. This ratio represents the ratio of the sizes of the major axis of the synthesized beam in the image that will be fit to that which the input catalog comes from. Note that it is the major axis (fits keyword BMAJ) and not the area of the beam that we are considering. There is an implicit assumption that the input/measured beams differ only by a scaling factor. If this is not the case then your result may not be that reliable. If you know how to perform the deconvolve-convolve step for two synthesized beams that are not simply scaled versions of each other, then please let me know so that I can implement this.
 
 
+### Notes on input tables:
+Any [[format|Output-Formats]] that Aegean can write, is an acceptable input format. This includes the 'default' format that is printed to STDOUT. If you created a file using the `--out` option then there are two pieces of advice you should consider:
+
+1. Use an extension such as `.aeg` so that Aegean will not mistake it for another format when using the `--input` command.
+2. Use the `--table` command instead of `--out` since it will give a more complete description of the data.
