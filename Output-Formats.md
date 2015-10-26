@@ -1,5 +1,7 @@
 Aegean supports a number of output formats. There is the Aegean default, which is a set of columns separated by spaces, with header lines starting with #. The format is described within the output file itself.
 
+The Aegean default output does not contain all of the columns listed below. If the output file you are creating is to be used later on with the `--input` option, you need to use a file extension that is *not* one of the supported extensions below. The safest extension to use is `.aeg`.
+
 ### Table description
 Columns included in output tables have the following columns:
 * island - numerical indication of the island from which the source was fitted
