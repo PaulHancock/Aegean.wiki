@@ -79,14 +79,21 @@ Options:
                         [default: none]
 ```
 
-Example usage:
-* Blind source finding on an image and report results to stdout
-  * `python aegean.py image.fits`
-* Do a forced measurement of sources at positions given by catalog.txt (the first two columns of which are ra/dec in decimal degrees).
-  * `python aegean.py --measure --input catalog.txt image.fits`
-* Do source finding using a catalog input as the initial parameters for the sources
-  * `python aegean.py --priorized 1 --input catalog.vot image.fits`
-* Sourcefind and image and save results to a couple of tables
-  * `python aegean.py --table catalog.csv,catalog.html,catalog.db image.fits`
+### Example usage:
+The following commands can be run from the Aegean directory right out of the box, since they use the test images that are included with Aegean.
+
+* Blind source finding on a test image and report results to stdout
+  * `python aegean.py Test/Images/1904-66_SIN.fits`
+* As above but put the results into a text file
+  * `python eagean.py Test/Images/1904-66_SIN.fits --out out.aeg`
+* For a more detailed, and portable file format you should use a table output such as
+  * `python aegean.py Test/Images/1904-66_SIN.fits  --table out.vot`
+  * The above creates a file `out_comp.vot` for the components that were fit
+* Do source finding using a catog input as the initial parameters for the sources
+  * `python aegean.py --priorized 1 --input out_comp.vot Test/Images/1904-66_SIN.fits`
+  * `python aegean.py --priorized 1 --input out.aeg Test/Images/1904-66_SIN.fits`
+* Sourcefind and image and save results to multiple tables
+  * `python aegean.py --table catalog.csv,catalog.vot,catalog.db Test/Images/1904-66_SIN.fits`
 * Sourcefind and image and report the components and islands that were found
-  * `python aegean.py --table catalog.db,catalog.tex --island image.fits`
+  * `python aegean.py --table catalog.vot --island Test/Images/1904-66_SIN.fits`
+  * The above creates two files: `catalog_comp.vot` for the components, and `catalog_isle.vot` for the islands. The island column of the components maps to the island column of the islands.
