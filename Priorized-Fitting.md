@@ -21,4 +21,5 @@ An additional option ``--ratio`` can be specified. This ratio represents the rat
 Any [[format|Output-Formats]] that Aegean can write, is an acceptable input format. This includes the 'default' format that is printed to STDOUT. If you created a file using the `--out` option then there are two pieces of advice you should consider:
 
 1. Use an extension such as `.aeg` so that Aegean will not mistake it for another format when using the `--input` command.
-2. Use the `--table` command instead of `--out` since it will give a more complete description of the data.
+2. If you modify the `.aeg` file, keep the first line that starts with `#Aegean` as this is how Aegean determines that this file was created by Aegean.
+3. Use the `--table` command instead of `--out` since it will give a more complete description of the data.
