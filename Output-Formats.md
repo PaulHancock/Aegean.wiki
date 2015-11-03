@@ -92,3 +92,20 @@ These are binary tables and only the header is human redable.
 use extension `hdf5` for this table format.
 requires module `h5py` to be available for this option to work.
 I have never used these files myself so I can't comment on them.
+
+
+## Flags
+There are six different flags that can be set by Aegean during the source finding and fitting process.
+In the `STDOUT` version of the Aegean catalog the flags column is written in binary format with a header that read WNCPES. These six flags correspond to:
+
+
+| Abbreviation | Name | Numerical value | description |
+| ----- | ---- | ---- | ---- |
+| S | FITERRSMAL | 1 | This flag is set when islands are not able to be fit due to there being fewer pixels than free parameters. |
+| E | FITERR | 2 | This flag is set when an error occurs during the fitting process. eg the fit doesn't converge.|
+| P | FIXED2PSF | 4 | If a component is forced to have the shape of the local point spread function then this flag is set. This flag is often set at the same time as the FITERRSMALL, or FIXEDCRICULAR | 
+| C | FIXEDCRICULAR | 8 | If a source is forced to have a circular shape then this flag will be fit. | 
+| N | NOTFIT | 16 | If a component is not fit then this flag is set. This can because and island has reached the `--maxsummits` limit, or `--measure` mode has been invoked. | 
+| W | WCSERR | 32 | If the conversion from pixel to sky coordinates doesn't work then this flag will be set. This can happen for strange projections, but more likely when an image contains pixles that don't have valid sky coordinates. |
+
+Note that the flags column will be the sumation of the numerical value of the above flags. So flags=7 means that flags P, E, and S have been set. This all makes more sense when you print the flags in binary format.
