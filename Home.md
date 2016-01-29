@@ -6,16 +6,21 @@ This repository also includes a background and noise estimation tool called BANE
 
 Contents:
 
+
 * [[Introduction and quick start guide|Quick-Start-Guide]]
 * [[Ideology and Terminology|Ideology-and-Terminology]]
 * [[Installation and Requirements|Installation-and-Requirements]]
-* [[Simple usage|Simple-usage]]
-* Detailed usage
+* Aegean
+  * [[Simple usage|Simple-usage]]
+  * Detailed usage
   * [[Output Formats|Output-Formats]]
-  * [[Priorized Fitting|Priorized-Fitting]]
-  * [[Forced Measurements|Forced-Measurements]]
-* [[Background and Noise Estimation (BANE)|BANE]]
-* [[Multi-resolution Image Mask for Aegean Software (MIMAS)|MIMAS]]
+    * [[Priorized Fitting|Priorized-Fitting]]
+    * [[Forced Measurements|Forced-Measurements]]
+* Other programs in this repo
+  * [[Background and Noise Estimation (BANE)|BANE]]
+  * [[Multi-resolution Image Mask for Aegean Software (MIMAS)|MIMAS]]
+  * [[Aegean Residuals (AeRes)| AeRes]]
+  * [[Shrink Ray (SR6) | SR6]]
 * Component Descriptions
   * Algorithms
   * [[Error Analysis |AegeanErrors]]
