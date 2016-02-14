@@ -1,3 +1,33 @@
+### v1.9.7-0-g053427d [ Feb 15 2016]
+* Aegean
+  * LMFIT version 0.9.x now works without causing a crash (recommend that you use lmfit v0.9.x)
+  * integrated flux for islands is now calculated in Jy instead of Jy/Beam/pix
+  * `--priorized` no longer does island fitting even when requested.
+  * `--out` no longer reports 2x sources when `--priorized` is set
+  * the psf (local beam) parameters are now reported by default for output sources.
+    * psf will be (0,0,0) if no beam can be determined (and integrated flux will be zero)
+  * if a region file is supplied but cannot be used Aegean will now complain
+
+* BANE
+ * `pprocess` has been replaced with `mutliprocessing` - runtime is faster.
+    * contact me if you used BANE on windows and it is just now breaking.
+  * pixels are now subjected to sigma clipping before background/rms are calculated.
+    * Three rounds of 3 sigma
+    * speed is greatly improved
+    * accuracy is imporoved
+  * running a moderately sized image, on a machine with N cores, will no longer cause a crash when you set `--cores=N-1`
+
+* MIMAS 
+  * now option `--fitsimage` added.
+    * the output is a fits [[MOC|http://ivoa.net/documents/MOC/]] use Aladin to read it.
+  * new option `-g` will cause all coordinates to be interpreted as galactic l/b instead of ra/dec
+
+* AeRes
+  * NEW program. The aim of AeRes is to produce residual images for Aegean.
+  * AeRes will take an input catalog, and an input image, and produce a residual image, and an optional model image.
+    * Catalog can be any format that Aegean writes.
+  * testing is still underway - comments and feedback are welcome.
+
 ### v1.9.6-103-gb9b0e73 [Oct 02 2015]
 * Aegean
   * Fixed a bug where the beam size was incorrectly calculated
