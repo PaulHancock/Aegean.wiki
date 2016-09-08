@@ -5,7 +5,7 @@ AeRes will take an image, and Aegean catalog, and write a new image with all the
 You can use AeRes as shown below:
 
 ```
-Usage: AeRes.py -c input.vot -f image.fits -r residual.fits [-m model.fits]
+Usage: AeRes -c input.vot -f image.fits -r residual.fits [-m model.fits]
 
 Options:
   -h, --help            show this help message and exit
