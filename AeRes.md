@@ -17,6 +17,7 @@ Options:
                         Output residual fits file.
   -m MFILE, --model=MFILE
                         Output model file [optional].
+  --add                 Add components instead of subtracting them.
   --debug               Debug mode.
 ```
 
