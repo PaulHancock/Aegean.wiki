@@ -14,7 +14,9 @@ The parameters that are free/fixed in the fitting process depends on the 'level'
 2. Flux and positions are allowed to vary, shape is fixed.
 3. Everything is allowed to vary.
 
-An additional option ``--ratio`` can be specified. This ratio represents the ratio of the sizes of the major axis of the synthesized beam in the image that will be fit to that which the input catalog comes from. Note that it is the major axis (fits keyword BMAJ) and not the area of the beam that we are considering. There is an implicit assumption that the input/measured beams differ only by a scaling factor. If this is not the case then your result may not be that reliable. If you know how to perform the deconvolve-convolve step for two synthesized beams that are not simply scaled versions of each other, then please let me know so that I can implement this.
+In the case that the psf of the input catalogue and the supplied image are different there are two options for describing this difference. The first is to use the `--ratio` options, which specifies the ratio of major axes (image psf / catalogue psf). This method works well for small images where the psf doesn't really change over the image, or when the difference is small. A better method is to supply a psf map for the input catalogue using the `--catpsf` option. This will give you ultimate fine control over what the psf of your input catalogue is.
+
+If you know how to perform the deconvolve-convolve step for two synthesized beams that are not simply scaled versions of each other, then please let me know so that I can implement this.
 
 
 ### Notes on input tables:
