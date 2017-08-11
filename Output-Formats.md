@@ -1,6 +1,7 @@
 Aegean supports a number of output formats. There is the Aegean default, which is a set of columns separated by spaces, with header lines starting with #. The format is described within the output file itself.
 
-The Aegean default output does not contain all of the columns listed below. If the output file you are creating is to be used later on with the `--input` option, you need to use a file extension that is *not* one of the supported extensions below. The safest extension to use is `.aeg`.
+The Aegean default output (which goes to STDOUT) does not contain all of the columns listed below.
+Tables created with the `--table` option contain all the following columns, and as much meta-data as I can manage to pack in.
 
 ### Table description
 Columns included in output tables have the following columns:
@@ -18,18 +19,21 @@ Columns included in output tables have the following columns:
 * err_peak_flux - source-finding fitting error on peak flux density in Jy/beam
 * int_flux - integrated flux density in Jy. This is calcualted from a/b/peak_flux and the synthesized beam size. It is not fit directly.
 * err_int_flux - source-finding fitting error on integrated flux density in Jy
-* a - fitted major axis in degrees
-* err_a - error on fitted major axis in degrees
-* b - fitted minor axis in degrees
-* err_b- error on fitted minor axis in degrees
+* a - fitted semi-major axis in degrees
+* err_a - error on fitted semi-major axis in degrees
+* b - fitted semi-minor axis in degrees
+* err_b- error on fitted semi-minor axis in degrees
 * pa - fitted position angle in degrees
 * err_pa - error on fitted position angle in degrees
 * flags - fitting flags (should be all 0 for a good fit)
 * residual_mean - mean of the residual flux remaining in the island after fitted Gaussian is subtracted
 * residual_std - standard deviation of the residual flux remaining in the island after fitted Gaussian is subtracted
 * uuid - a universally unique identifier for this component.
+* psf_a - the semi-major axis of the point spread function at this location
+* psf_b - the semi-minor axis of the point spread function at this location
+* psf_pa - the position angle of the point spread function at this location
 
-An island source will have the following colums:
+An island source will have the following columns:
 * island - numerical indication of the island
 * components - the number of components within this island
 * background - background flux density in Jy/beam
@@ -47,9 +51,10 @@ An island source will have the following colums:
 * max_angular_size - the largest distance between to points on the boundary of the island, in degrees.
 * pa - the position angle of the max_angular_size line
 * pixels - the number of pixels within the island
+* beam_area - the area of the synthesized beam (psf) in deg^2
 * area - the area of the island in deg^2
 * flags - fitting flags (should be all 0 for a good fit)
-* uuid - a universally unique identifier for this component.
+* uuid - a universally unique identifier for this island.
 
 ### Table Types
 The most useful output is to use tables. Table output is supported by sqlite and astropy and there are three main types: database, votable, and ascii table.
@@ -86,7 +91,7 @@ As with other table formats the file names will be modified to out_comp.html, ou
 ### FITS binary tables
 use extension `fits` or `FITS` (but not `fit` or `FIT`) to write output tables.
 Functionality supported by AstroPy.
-These are binary tables and only the header is human redable.
+These are binary tables and only the header is human readable.
 
 ### HDF5 tables
 use extension `hdf5` for this table format.
@@ -108,4 +113,4 @@ In the `STDOUT` version of the Aegean catalog the flags column is written in bin
 | N | NOTFIT | 16 | If a component is not fit then this flag is set. This can because and island has reached the `--maxsummits` limit, or `--measure` mode has been invoked. | 
 | W | WCSERR | 32 | If the conversion from pixel to sky coordinates doesn't work then this flag will be set. This can happen for strange projections, but more likely when an image contains pixles that don't have valid sky coordinates. |
 
-Note that the flags column will be the sumation of the numerical value of the above flags. So flags=7 means that flags P, E, and S have been set. This all makes more sense when you print the flags in binary format.
+Note that the flags column will be the summation of the numerical value of the above flags. So flags=7 means that flags P, E, and S have been set. This all makes more sense when you print the flags in binary format.
