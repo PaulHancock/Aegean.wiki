@@ -9,7 +9,8 @@ I recommend methods 3 or 4 as it will also install the dependencies and put the 
 
 The dependencies are listed below.
 
-Aegean requires the following modules:
+Aegean requires the following:
+* python 2.6+ (2.7 recommended,  3.0+ not yet supported)
 * [[astropy |http://www.astropy.org/]] (1.0)
 * pprocess >= 0.5
 * numpy >= 1.10
@@ -19,4 +20,3 @@ Aegean requires the following modules:
 MIMAS requires the following which are not automatically installed with Aegean:
 * healpy (1.8.1)
 * pyfits (3.3 - healpy won't use astropy.io.fits so you have to install them both!)
-
