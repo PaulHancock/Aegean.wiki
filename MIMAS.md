@@ -27,13 +27,16 @@ MIMAS has four modes of operation:
 
 The operation of MIMAS is explained by the following help text:
 ```
-usage: MIMAS.py [-h] [-o OUTFILE] [-depth N] [+r [filename [filename ...]]]
-                [-r [filename [filename ...]]] [+c ra dec radius]
-                [-c ra dec radius] [+p [ra [dec ...]]] [-p [ra [dec ...]]]
-                [--mim2reg region.mim region.reg]
-                [--reg2mim region.reg region.mim]
-                [--mask region.mim file.fits masked.fits] [--debug]
-                [--version]
+usage: MIMAS [-h] [-o OUTFILE] [-depth N] [+r [filename [filename ...]]]
+             [-r [filename [filename ...]]] [+c ra dec radius]
+             [-c ra dec radius] [+p [ra [dec ...]]] [-p [ra [dec ...]]] [-g]
+             [--mim2reg region.mim region.reg]
+             [--reg2mim region.reg region.mim]
+             [--mim2fits region.mim region_MOC.fits] [--intersect region.mim]
+             [--area region.mim] [--maskcat region.mim INCAT OUTCAT]
+             [--maskimage region.mim file.fits masked.fits]
+             [--fitsmask mask.fits file.fits masked_file.fits] [--negate]
+             [--colnames RA_name DEC_name] [--fitsimage] [--debug] [--version]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -53,16 +56,39 @@ Creating/modifying regions:
   -c ra dec radius      exclude the given circles from a region
   +p [ra [dec ...]]     add a polygon to this region ( decimal degrees)
   -p [ra [dec ...]]     remove a polygon from this region ( decimal degrees)
+  -g                    Interpret input coordinates are galactic instead of
+                        equatorial.
 
 Using already created regions:
   --mim2reg region.mim region.reg
                         convert region.mim into region.reg
   --reg2mim region.reg region.mim
                         Converta a .reg file into a .mim file
-  --mask region.mim file.fits masked.fits
-                        use region.mim to mask file.fits and write masekd.fits
+  --mim2fits region.mim region_MOC.fits
+                        Convert a .mim file into a MOC.fits file
+  --intersect region.mim, +i region.mim
+                        Write out the intersection of the given regions.
+  --area region.mim     Report the area of a given region
+
+Masking files with regions:
+  --maskcat region.mim INCAT OUTCAT
+                        use region.mim as a mask on INCAT, writing OUTCAT
+  --maskimage region.mim file.fits masked.fits
+                        use region.mim to mask the image file.fits and write
+                        masekd.fits
+  --fitsmask mask.fits file.fits masked_file.fits
+                        Use a fits file as a mask for another fits file.
+                        Values of blank/nan/zero are considered to be
+                        mask=True.
+  --negate              By default all masks will exclude data that are within
+                        the given region. Use --negate to exclude data that is
+                        outside of the region instead.
+  --colnames RA_name DEC_name
+                        The name of the columns which contain the RA/DEC data.
+                        Default=(ra,dec).
 
 Extra options:
+  --fitsimage           Save the region as a fits image
   --debug               debug mode [default=False]
   --version             show program's version number and exit
 
