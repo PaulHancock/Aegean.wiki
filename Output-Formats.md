@@ -19,19 +19,19 @@ Columns included in output tables have the following columns:
 * err_peak_flux - source-finding fitting error on peak flux density in Jy/beam
 * int_flux - integrated flux density in Jy. This is calcualted from a/b/peak_flux and the synthesized beam size. It is not fit directly.
 * err_int_flux - source-finding fitting error on integrated flux density in Jy
-* a - fitted semi-major axis in degrees
-* err_a - error on fitted semi-major axis in degrees
-* b - fitted semi-minor axis in degrees
-* err_b- error on fitted semi-minor axis in degrees
+* a - fitted semi-major axis in arcsec
+* err_a - error on fitted semi-major axis in arcsec
+* b - fitted semi-minor axis in arcsec
+* err_b- error on fitted semi-minor axis in arcsec
 * pa - fitted position angle in degrees
 * err_pa - error on fitted position angle in degrees
 * flags - fitting flags (should be all 0 for a good fit)
 * residual_mean - mean of the residual flux remaining in the island after fitted Gaussian is subtracted
 * residual_std - standard deviation of the residual flux remaining in the island after fitted Gaussian is subtracted
 * uuid - a universally unique identifier for this component.
-* psf_a - the semi-major axis of the point spread function at this location
-* psf_b - the semi-minor axis of the point spread function at this location
-* psf_pa - the position angle of the point spread function at this location
+* psf_a - the semi-major axis of the point spread function at this location (arcsec)
+* psf_b - the semi-minor axis of the point spread function at this location (arcsec)
+* psf_pa - the position angle of the point spread function at this location (arcsec)
 
 An island source will have the following columns:
 * island - numerical indication of the island
