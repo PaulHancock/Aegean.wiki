@@ -14,14 +14,27 @@ The parameters that are free/fixed in the fitting process depends on the 'level'
 2. Flux and positions are allowed to vary, shape is fixed.
 3. Everything is allowed to vary.
 
-In the case that the psf of the input catalogue and the supplied image are different there are two options for describing this difference. The first is to use the `--ratio` options, which specifies the ratio of major axes (image psf / catalogue psf). This method works well for small images where the psf doesn't really change over the image, or when the difference is small. A better method is to supply a psf map for the input catalogue using the `--catpsf` option. This will give you ultimate fine control over what the psf of your input catalogue is.
+In the case that the psf of the input catalogue and the supplied image are different there are three options for describing this difference:
+ 
+1. Use the `--ratio` option, which specifies the ratio of major axes (image psf / catalogue psf). This method works well for small images where the psf doesn't really change over the image, or when the difference is small. 
+2. Supply a psf map for the input catalogue using the `--catpsf` option. This will give you ultimate fine control over what the psf of your input catalogue is.
+3. Include the psf parameters in the input catalogue as columns `psf_a, psf_b, psf_pa`
 
-If you know how to perform the deconvolve-convolve step for two synthesized beams that are not simply scaled versions of each other, then please let me know so that I can implement this.
+Note: If you know how to perform the deconvolve-convolve step for two synthesized beams that are not simply scaled versions of each other, then please let me know so that I can implement this.
 
 
 ### Notes on input tables:
-Any [[format|Output-Formats]] that Aegean can write, is an acceptable input format. This includes the 'default' format that is printed to STDOUT. If you created a file using the `--out` option then there are two pieces of advice you should consider:
+Any [[format|Output-Formats]] that Aegean can write, is an acceptable input format.
+The easiest way to create an input table is to modify and existing catalogue.
+The following columns are used for priorized fitting:
 
-1. Use an extension such as `.aeg` so that Aegean will not mistake it for another format when using the `--input` command.
-2. If you modify the `.aeg` file, keep the first line that starts with `#Aegean` as this is how Aegean determines that this file was created by Aegean.
-3. Use the `--table` command instead of `--out` since it will give a more complete description of the data.
+- Required:  
+  - `ra`, `dec`, `peak_flux`, `a`, `b`, `pa`
+- Optional: 
+  - `psf_a`, `psf_b`, `psf_pa` used for re-scaling the source shapes.
+  - `uuid` copied from input to output catalogues
+  - `err_ra`, `err_dec` copied from input to output catalogues when positions are not being fit
+  - `err_a`, `err_b`, `err_pa` copied from input to output catalogues when shapes are not being fit
+
+Parameters `a`, `b`, `err_a`, `err_b`, `psf_a`, and `psf_b` all have units of arcsec.
+Parameters `ra`, `dec`, `pa`,`err_ra`, `err_dec`, and `err_pa` all have units of degrees.
