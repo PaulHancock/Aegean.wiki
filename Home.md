@@ -1,8 +1,12 @@
 Welcome to the Aegean wiki!
 
-Aegean is a source finding program designed to find and characterise compact continuum radio sources. Aegean is described in [[this paper|http://adsabs.harvard.edu/abs/2012MNRAS.422.1812H]] which should be cited if you make use of Aegean in your work.
+Aegean is a source finding program designed to find and characterise compact continuum radio sources.
+Aegean is described in these papers which should be cited if you make use of Aegean in your work:
+* Paper 1, [Hancock et al 2012, MNRAS, 422, 1812](http://adsabs.harvard.edu/abs/2012MNRAS.422.1812H)
+* Paper 2, [Hancock et al 2018, PASA, 35, 11H](http://adsabs.harvard.edu/abs/2018PASA...35...11H)
 
-This repository also includes a background and noise estimation tool called BANE. Which provides a method for creating background and noise images that can be used by Aegean.
+This repository also includes a background and noise estimation tool called BANE. Which provides a method for creating background and noise images that can be used by Aegean. 
+BANE, MIMAS, SR6, and AeRes are describe in Paper 2.
 
 Contents:
 
