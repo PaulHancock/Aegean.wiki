@@ -37,29 +37,28 @@ The implementation of the process isn't that important but the idea is as follow
 
 The usage of BANE is described in the help text as follows:
 ```
->python BANE.py --help
-51345:INFO This is BANE v1.2-(2015-06-24)
-Usage: BANE.py [options] FileName.fits
+INFO This is BANE v1.6.0-(2018-06-28)
+Usage: BANE [options] FileName.fits
 
 Options:
-  -h, --help        show this help message and exit
-  --out=OUT_BASE    Basename for output images default:
-                    FileName_{bkg,rms}.fits
-  --grid=STEP_SIZE  The [x,y] size of the grid to use. Default = ~4* beam size
-                    square.
-  --box=BOX_SIZE    The [x,y] size of the box over which the rms/bkg is
-                    calculated. Default = 5*grid.
-  --cores=CORES     Number of cores to use. Default = all available.
-  --onepass         the opposite of twopass. default=False
-  --twopass         Calculate the bkg and rms in a two passes instead of one.
-                    (when the bkg changes rapidly)
-  --nomask          Don't mask the output array [default = mask]
-  --noclobber       Don't run if output files already exist. Default is to
-                    run+overwrite.
-  --scipy           Use scipy generic filter instead of the running percentile
-                    filter. (for testing/timing)
-  --debug           debug mode, default=False
-  --compress        Produce a compressed output file.
+  -h, --help         show this help message and exit
+  --out=OUT_BASE     Basename for output images default:
+                     FileName_{bkg,rms}.fits
+  --grid=STEP_SIZE   The [x,y] size of the grid to use. Default = ~4* beam
+                     size square.
+  --box=BOX_SIZE     The [x,y] size of the box over which the rms/bkg is
+                     calculated. Default = 5*grid.
+  --cores=CORES      Number of cores to use. Default = all available.
+  --onepass          the opposite of twopass. default=False
+  --twopass          Calculate the bkg and rms in a two passes instead of one.
+                     (when the bkg changes rapidly)
+  --nomask           Don't mask the output array [default = mask]
+  --noclobber        Don't run if output files already exist. Default is to
+                     run+overwrite.
+  --debug            debug mode, default=False
+  --compress         Produce a compressed output file.
+  --cite             Show citation information.
+  --stripes=STRIPES  Number of slices.
 ```
 
 # Description of options
@@ -67,3 +66,4 @@ Options:
 * `--twopass`: The opposite of the above. This is the default mode operation.
 * `--compress`: This option causes the output files to be very small. This compression is done by writing a fits image without any interpolation. Files that are produced in this way have extra keys in their fits header, which are recognised by Aegean. When compressed files are loaded by aegean they are interpolated (expanded) to their normal sizes.
 * `--nomask`: By default BANE will mask the output image to have the same masked pixels as the input image. This means that nan/blank pixels in the input image will be nan in the output image. This doesn't happen if `--compress` is selected.
+* `--stripes`: BANE will break the image into this many sections and process each in turn. By default this is equal to the number of cores, so that all stripes will be processed at the same time. By setting stripes>cores it is possible to reduce the instantaneous memory usage of BANE at the cost of run time.
