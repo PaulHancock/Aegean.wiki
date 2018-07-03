@@ -56,6 +56,8 @@ An island source will have the following columns:
 * flags - fitting flags (should be all 0 for a good fit)
 * uuid - a universally unique identifier for this island.
 
+**Note**: Column names with 'ra/dec' will be replaced with a 'lat/lon' version if the input image has galactic coordinates in the WCS.
+
 ### Table Types
 The most useful output is to use tables. Table output is supported by sqlite and astropy and there are three main types: database, votable, and ascii table.
 
@@ -93,12 +95,6 @@ use extension `fits` or `FITS` (but not `fit` or `FIT`) to write output tables.
 Functionality supported by AstroPy.
 These are binary tables and only the header is human readable.
 
-### HDF5 tables
-use extension `hdf5` for this table format.
-requires module `h5py` to be available for this option to work.
-I have never used these files myself so I can't comment on them.
-
-
 ## Flags
 There are six different flags that can be set by Aegean during the source finding and fitting process.
 In the `STDOUT` version of the Aegean catalog the flags column is written in binary format with a header that read WNCPES. These six flags correspond to:
@@ -112,5 +108,6 @@ In the `STDOUT` version of the Aegean catalog the flags column is written in bin
 | C | FIXEDCRICULAR | 8 | If a source is forced to have a circular shape then this flag will be fit. | 
 | N | NOTFIT | 16 | If a component is not fit then this flag is set. This can because and island has reached the `--maxsummits` limit, or `--measure` mode has been invoked. | 
 | W | WCSERR | 32 | If the conversion from pixel to sky coordinates doesn't work then this flag will be set. This can happen for strange projections, but more likely when an image contains pixles that don't have valid sky coordinates. |
+| Z | PRIORIZED | 64 | This flag is set when the source was fit using prorized fitting. |
 
 Note that the flags column will be the summation of the numerical value of the above flags. So flags=7 means that flags P, E, and S have been set. This all makes more sense when you print the flags in binary format.
