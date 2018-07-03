@@ -6,7 +6,7 @@ Aegean is described in these papers which should be cited if you make use of Aeg
 * Paper 2, [Hancock et al 2018, PASA, 35, 11H](http://adsabs.harvard.edu/abs/2018PASA...35...11H)
 
 This repository also includes a background and noise estimation tool called BANE. Which provides a method for creating background and noise images that can be used by Aegean. 
-BANE, MIMAS, SR6, and AeRes are describe in Paper 2.
+BANE, MIMAS, SR6, and AeRes are described in Paper 2.
 
 Contents:
 
