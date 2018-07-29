@@ -137,3 +137,6 @@ The following commands can be run from the Aegean directory right out of the box
 * Source-find an image and report the components and islands that were found
   * `aegean --table catalog.vot --island tests/test_files1904-66_SIN.fits`
   * The above creates two files: `catalog_comp.vot` for the components, and `catalog_isle.vot` for the islands. The island column of the components maps to the island column of the islands.
+* Source-find a sub-region of an image
+  * `aegean --region=region.mim tests/test_files1904-66_SIN.fits`
+  * The `region.mim` is a region file in the format created by [[MIMAS|MIMAS]]
