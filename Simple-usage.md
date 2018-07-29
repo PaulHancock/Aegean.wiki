@@ -24,7 +24,7 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
 
-Configuration Options::
+Configuration Options:
   --find                Source finding mode. [default: true, unless --save or
                         --measure are selected]
   --cores CORES         Number of CPU cores to use for processing [default:
@@ -39,9 +39,10 @@ Configuration Options::
                         [MWA|VLA|ATCA|LOFAR]
   --lat LAT             The latitude of the telescope used to collect data.
   --slice SLICE         If the input data is a cube, then this slice will
-                        determine which slice will be processed by aegean
+                        determine the array index of the image which will be
+                        processed by aegean
 
-Input Options::
+Input Options:
   --forcerms RMS        Assume a single image noise of rms. [default: None]
   --forcebkg BKG        Assume a single image background of bkg. [default:
                         None]
@@ -57,7 +58,7 @@ Input Options::
                         psf files using the input filename as a hint.
                         [default: don't do this]
 
-Output Options::
+Output Options:
   --out OUTFILE         Destination of Aegean catalog output. [default: No
                         output]
   --table TABLES        Additional table outputs, format inferred from
@@ -70,7 +71,7 @@ Output Options::
                         Prepend each column name with "prefix_". Default =
                         prepend nothing
 
-Source finding/fitting configuration options::
+Source finding/fitting configuration options:
   --maxsummits MAX_SUMMITS
                         If more than *maxsummits* summits are detected in an
                         island, no fitting is done, only estimation. [default:
@@ -86,13 +87,13 @@ Source finding/fitting configuration options::
                         false]
   --negative            Report sources with negative fluxes. [default: false]
   --region REGION       Use this regions file to restrict source finding in
-                        this image.
+                        this image. Use MIMAS region (.mim) files.
   --nocov               Don't use the covariance of the data in the fitting
                         proccess. [Default = False]
   --condon              replace errors with those suggested by Condon'97.
                         [Default = False]
 
-Priorized Fitting config options::
+Priorized Fitting config options:
   in addition to the above source fitting options
 
   --priorized PRIORIZED
