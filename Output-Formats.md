@@ -59,7 +59,7 @@ An island source will have the following columns:
 **Note**: Column names with 'ra/dec' will be replaced with a 'lat/lon' version if the input image has galactic coordinates in the WCS.
 
 ### Table Types
-The most useful output is to use tables. Table output is supported by sqlite and astropy and there are three main types: database, votable, and ascii table.
+The most useful output is to use tables. Table output is supported by sqlite and astropy and there are three main types: database, votable, and ascii table. Additionally you can output ds9 region files by specifying a .reg file extension.
 
 ### Database:
 This format requires that the sqlite module is available. This is nearly always true by default, but if you get a crash then check that you can `import sqlite3` from a python terminal before submitting a bug report.
@@ -94,6 +94,14 @@ As with other table formats the file names will be modified to out_comp.html, ou
 use extension `fits` or `FITS` (but not `fit` or `FIT`) to write output tables.
 Functionality supported by AstroPy.
 These are binary tables and only the header is human readable.
+
+### DS9 region files
+Use extension `reg` for the output table to get `DS9` region files.
+Both components and islands are supported in this format with `_comp.reg` and `_isle.reg` being the corresponding filenames.
+
+Component sources in the `_comp.reg` files will be shown as ellipses at the location of each component, with the fitted size/orientation. Each ellipse will be annotated with the island and component number such that Island 10, component 0 will appear as `(10,0)`.
+
+Island sources will appear as an outline of the pixels that comprise the island. Each island also has an annotation of the island number, and a diagonal line that represents the largest angular scale.
 
 ## Flags
 There are six different flags that can be set by Aegean during the source finding and fitting process.
