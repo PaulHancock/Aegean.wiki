@@ -19,10 +19,11 @@ MIMAS is a wrapper script that uses the regions module that is now part of Aegea
 
 ## Usage
 
-MIMAS has four modes of operation:
+MIMAS has five modes of operation:
 * create a new region from a combination of: stored regions, circles, or polygons.
 * create a new region from a [[DS9|http://ds9.si.edu/site/Home.html]] .reg file
 * convert a region.mim file into a .reg format that can be used as an overlay for [[DS9|http://ds9.si.edu/site/Home.html]].
+* use a .fits image to create a .mim region file as if the image were a mask
 * use a region file and a .fits image to create a new fits image where pixels that are OUTSIDE the given region have been masked.
 
 The operation of MIMAS is explained by the following help text:
@@ -32,11 +33,13 @@ usage: MIMAS [-h] [-o OUTFILE] [-depth N] [+r [filename [filename ...]]]
              [-c ra dec radius] [+p [ra [dec ...]]] [-p [ra [dec ...]]] [-g]
              [--mim2reg region.mim region.reg]
              [--reg2mim region.reg region.mim]
-             [--mim2fits region.mim region_MOC.fits] [--intersect region.mim]
+             [--mim2fits region.mim region_MOC.fits]
+             [--mask2mim mask.fits region.mim] [--intersect region.mim]
              [--area region.mim] [--maskcat region.mim INCAT OUTCAT]
              [--maskimage region.mim file.fits masked.fits]
              [--fitsmask mask.fits file.fits masked_file.fits] [--negate]
-             [--colnames RA_name DEC_name] [--fitsimage] [--debug] [--version]
+             [--colnames RA_name DEC_name] [--threshold THRESHOLD]
+             [--fitsimage] [--debug] [--version] [--cite]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -66,6 +69,8 @@ Using already created regions:
                         Converta a .reg file into a .mim file
   --mim2fits region.mim region_MOC.fits
                         Convert a .mim file into a MOC.fits file
+  --mask2mim mask.fits region.mim
+                        Convert a masked image into a region file
   --intersect region.mim, +i region.mim
                         Write out the intersection of the given regions.
   --area region.mim     Report the area of a given region
@@ -88,13 +93,17 @@ Masking files with regions:
                         Default=(ra,dec).
 
 Extra options:
+  --threshold THRESHOLD
+                        Threshold value for input mask file.
   --fitsimage           Save the region as a fits image
   --debug               debug mode [default=False]
   --version             show program's version number and exit
+  --cite                Show citation information.
 
 Regions are added/subtracted in the following order, +r -r +c -c +p -p. This
 means that you might have to take multiple passes to construct overly
 complicated regions.
+
 ```
 
 ### Data model and operation 
