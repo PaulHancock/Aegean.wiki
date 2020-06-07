@@ -37,27 +37,34 @@ The implementation of the process isn't that important but the idea is as follow
 
 The usage of BANE is described in the help text as follows:
 ```
-INFO This is BANE v1.7-(2018-07-28)
-Usage: BANE [options] FileName.fits
+usage: BANE [-h] [--out OUT_BASE] [--grid STEP_SIZE STEP_SIZE]
+            [--box BOX_SIZE BOX_SIZE] [--cores CORES] [--stripes STRIPES]
+            [--nomask] [--noclobber] [--debug] [--compress] [--cite]
+            [image]
 
-Options:
-  -h, --help         show this help message and exit
-  --out=OUT_BASE     Basename for output images default:
-                     FileName_{bkg,rms}.fits
-  --grid=STEP_SIZE   The [x,y] size of the grid to use. Default = ~4* beam
-                     size square.
-  --box=BOX_SIZE     The [x,y] size of the box over which the rms/bkg is
-                     calculated. Default = 5*grid.
-  --cores=CORES      Number of cores to use. Default = all available.
-  --onepass          DEPRECATED
-  --twopass          DEPRECATED
-  --nomask           Don't mask the output array [default = mask]
-  --noclobber        Don't run if output files already exist. Default is to
-                     run+overwrite.
-  --debug            debug mode, default=False
-  --compress         Produce a compressed output file.
-  --cite             Show citation information.
-  --stripes=STRIPES  Number of slices.
+positional arguments:
+  image
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+Configuration Options:
+  --out OUT_BASE        Basename for output images default:
+                        FileName_{bkg,rms}.fits
+  --grid STEP_SIZE STEP_SIZE
+                        The [x,y] size of the grid to use. Default = ~4* beam
+                        size square.
+  --box BOX_SIZE BOX_SIZE
+                        The [x,y] size of the box over which the rms/bkg is
+                        calculated. Default = 5*grid.
+  --cores CORES         Number of cores to use. Default = all available.
+  --stripes STRIPES     Number of slices.
+  --nomask              Don't mask the output array [default = mask]
+  --noclobber           Don't run if output files already exist. Default is to
+                        run+overwrite.
+  --debug               debug mode, default=False
+  --compress            Produce a compressed output file.
+  --cite                Show citation information.
 ```
 
 # Description of options
