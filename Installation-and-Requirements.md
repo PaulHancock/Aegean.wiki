@@ -9,20 +9,11 @@ I recommend methods 3 or 4 as it will also install the dependencies and put the 
 
 The dependencies are installed automatically but are listed here:
 
-* numpy>=1.10
+* numpy>=1.16 (but <1.18 for python 2)
 * scipy>=0.16
-* astropy 2.x (not 3)
-* pprocess>=0.5
+* astropy >=2 (but <3 for python 2)
 * healpy >=1.10
 * six>=1.11
-* lmfit >=0.9.2
+* lmfit >=0.9.2 (but <1 for python 2)
 
-AegeanTools supports python 2.6 and pyhon 3.6, however if you are going to use python 3 then you'll have to install the `pprocess` module yourself using:
-```
-wget http://www.boddie.org.uk/python/downloads/pprocess-0.5.3.tar.gz
-gunzip pprocess-0.5.3.tar.gz
-tar -xvf pprocess-0.5.3.tar
-cd pprocess-0.5.3
-2to3 -w .
-pip install .
-```
+AegeanTools supports python 2.7 and pyhon >=3.6.
