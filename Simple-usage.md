@@ -5,6 +5,7 @@ Suggested basic usage (with mostly default parameters):
 Usage and short description can be obtained via `aegean`, which is replicated below.
 
 ```
+This is Aegean 2.2.2-(2020-06-07)
 usage: aegean [-h] [--find] [--cores CORES] [--hdu HDU_INDEX]
               [--beam BEAM BEAM BEAM] [--telescope TELESCOPE] [--lat LAT]
               [--slice SLICE] [--forcerms RMS] [--forcebkg BKG]
@@ -35,14 +36,13 @@ Configuration Options:
                         The beam parameters to be used is "--beam major minor
                         pa" all in degrees. [default: read from fits header].
   --telescope TELESCOPE
-                        The name of the telescope used to collect data.
-                        [MWA|VLA|ATCA|LOFAR]
-  --lat LAT             The latitude of the telescope used to collect data.
+                        DEPRECATED
+  --lat LAT             DEPRECATED
   --slice SLICE         If the input data is a cube, then this slice will
                         determine the array index of the image which will be
                         processed by aegean
 
-Input Options:
+Input Options:                                                                                                                                                                      [29/99695]
   --forcerms RMS        Assume a single image noise of rms. [default: None]
   --forcebkg BKG        Assume a single image background of bkg. [default:
                         None]
@@ -119,7 +119,6 @@ Extra options:
   --versions            Show the file versions of relevant modules. [default:
                         false]
   --cite                Show citation information.
-
 ```
 
 ### Example usage:
