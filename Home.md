@@ -24,6 +24,7 @@ Contents:
   * [[Multi-resolution Image Mask for Aegean Software (MIMAS)|MIMAS]]
   * [[Aegean Residuals (AeRes)| AeRes]]
   * [[Shrink Ray (SR6) | SR6]]
+  * [[Aegean Regroup (AeReg) | AeReg]]
 * Component Descriptions
   * Algorithms
   * [[Error Analysis |AegeanErrors]]
