@@ -1,19 +1,24 @@
-Download Aegean in one of the following ways:
+## Easiest method
+`pip install AegeanTools`
 
-1. Click [[Download Zip|https://github.com/PaulHancock/Aegean/archive/master.zip]] on the front page of the GitHub repo.
-2. use git to clone the repository via `git clone https://github.com/PaulHancock/Aegean.git`
-3. use pip via `pip install git+https://github.com/PaulHancock/Aegean.git`
-4. download the repository using option 1 or 2 and then run `python setup.py install`
+## Manual install for specific versions
+You can install the latest version from github using `pip install git+https://github.com/PaulHancock/Aegean.git`, and if you want to pin the version you are using you can append a tag (`@v2.3.0`), a commit (`@abcd123`), or a branch (`@dev`) to the end of the url.
 
-I recommend methods 3 or 4 as it will also install the dependencies and put the various scripts into your bin directory.
+## Manual install without using git
 
-The dependencies are installed automatically but are listed here:
+- Click [[Download Zip|https://github.com/PaulHancock/Aegean/archive/main.zip]] on the front page of the GitHub repo.
+- Unzip the file and navigate to the folder.
+- Run `python -m pip install .` or `pip install .`
 
-* numpy>=1.16 (but <1.18 for python 2)
+## Dependencies
+
+The dependencies are installed automatically (listed in `setup.py`) but are listed here:
 * scipy>=0.16
-* astropy >=2 (but <3 for python 2)
+* tqdm>=4
+* numpy>=1.16
+* astropy>=2.0
 * healpy >=1.10
-* six>=1.11
-* lmfit >=0.9.2 (but <1 for python 2)
+* lmfit>=0.9.2
+* scikit-learn>=0.24.2
 
-AegeanTools supports python 2.7 and pyhon >=3.6.
+AegeanTools supports  python >=3.8.
